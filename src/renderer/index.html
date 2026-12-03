@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Egretwhite</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M12 11v6" /><path d="m9 14 3 3 3-3" /></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4" /><path d="m7 9 5-5 5 5" /><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+    </svg>
+
+    <div class="app" id="app">
+      <header class="bar">
+        <h1 class="brand"><img class="brand-icon" src="icon.svg" alt="" width="36" height="36" />Egretwhite</h1>
+        <div class="bar-actions">
+          <button type="button" class="link-btn feedback-btn" popovertarget="feedback-menu">Feedback</button>
+          <div class="menu" id="feedback-menu" popover>
+            <button type="button" class="menu-item" data-feedback="bug">Report a problem</button>
+            <button type="button" class="menu-item" data-feedback="feedback">Send feedback</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="save" disabled title="Ctrl+S"><svg class="icon" aria-hidden="true"><use href="#i-save" /></svg>Save all photos</button>
+        </div>
+      </header>
+
+      <aside class="side" aria-label="Photos and settings">
+        <div class="drop" id="drop">
+          <svg class="drop-icon" aria-hidden="true"><use href="#i-upload" /></svg>
+          <p class="drop-title">Add product photos</p>
+          <p class="drop-sub">Drop photos here (JPG, PNG or WebP), shot on a light, plain backdrop like white paper or a light box.</p>
+          <button type="button" class="btn" id="browse" title="Ctrl+O">Choose photos…</button>
+          <input type="file" id="file" class="visually-hidden" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" tabindex="-1" aria-label="Photos" />
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+
+        <section class="group" aria-labelledby="g-settings">
+          <h2 class="group-title" id="g-settings">Clean-up</h2>
+          <label class="check"><input type="checkbox" id="whiten" checked /> Make the backdrop pure white</label>
+          <label class="check"><input type="checkbox" id="balance" checked /> Fix color and brightness</label>
+          <label class="stack"><span class="row-label">How much to whiten <span class="value" id="tol-value"></span></span><input type="range" id="tolerance" min="10" max="70" step="1" /></label>
+          <p class="hint">Turn it up if gray patches or shadows are left in the backdrop; down if the edges of a pale product get eaten.</p>
+        </section>
+
+        <section class="group" aria-labelledby="g-size">
+          <h2 class="group-title" id="g-size">Size and framing</h2>
+          <label class="stack"><span class="row-label">Shape</span><select id="preset"></select></label>
+          <label class="check"><input type="checkbox" id="crop" checked /> Crop and center the product</label>
+          <label class="stack"><span class="row-label">Product fills <span class="value" id="fill-value"></span> of the photo</span><input type="range" id="fill" min="60" max="100" step="1" /></label>
+          <label class="stack"><span class="row-label">Save as</span><select id="format"><option value="jpg">JPG (smaller files, for listings)</option><option value="png">PNG (no compression)</option></select></label>
+        </section>
+
+        <section class="group" aria-labelledby="g-photos">
+          <div class="list-head">
+            <h2 class="group-title" id="g-photos">Photos <span class="pill" id="photos-pill">0</span></h2>
+            <button type="button" class="link-btn" id="clear" hidden>Clear all</button>
+          </div>
+          <ul class="list photos" id="photos"></ul>
+        </section>
+      </aside>
+
+      <main class="preview" id="preview" aria-label="Preview">
+        <p class="summary" id="summary">Add photos to see them cleaned up here.</p>
+        <div class="compare" id="compare" hidden>
+          <figure>
+            <figcaption>Before</figcaption>
+            <div class="frame"><img id="before" alt="" /></div>
+          </figure>
+          <figure>
+            <figcaption>After <span class="hint" id="after-note"></span></figcaption>
+            <div class="frame is-after"><img id="after" alt="" /></div>
+          </figure>
+        </div>
+        <div class="grid" id="grid"></div>
+      </main>
+    </div>
+
+    <div class="drag-veil" id="veil" hidden><p>Drop to add photos</p></div>
+  </body>
+</html>
