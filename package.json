@@ -51,5 +51,8 @@
     "portable": {
       "artifactName": "Egretwhite-Portable.${ext}"
     }
+  },
+  "overrides": {
+    "tar": "^8.1.1"
   }
 }
