@@ -1,0 +1,3 @@
+# Download links go through here so Cloudflare's request analytics can count clicks.
+/download https://github.com/matpitts13/egretwhite/releases/latest/download/Egretwhite-Portable.exe 302
+/download/setup https://github.com/matpitts13/egretwhite/releases/latest/download/Egretwhite-Setup.exe 302
